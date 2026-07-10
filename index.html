@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Indagación estilo Tony Robbins · En llamada</title>
+<style>
+  :root{
+    --bg:#0f1420; --card:#1a2233; --card2:#212b40; --line:#2e3a52;
+    --txt:#e8ecf4; --dim:#8fa0bd;
+    --asoc:#4fc3f7; --dick:#ffb74d; --sig:#f06292; --plac:#66bb6a; --pal:#ba68c8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--bg); color:var(--txt); font-family:'Segoe UI',system-ui,sans-serif; line-height:1.45; padding:18px; max-width:1150px; margin:0 auto}
+  header{text-align:center; margin-bottom:12px}
+  header h1{font-size:1.45rem; letter-spacing:.5px}
+  header p{color:var(--dim); font-size:.85rem}
+
+  .principio{background:linear-gradient(90deg,#2a1f3d,#3d2a1f); border:1px solid #6a4a7a; border-radius:12px; padding:13px 16px; margin-bottom:14px; font-size:.95rem; text-align:center}
+  .principio b{color:#ffcc80}
+
+  .secuencia{display:flex; gap:5px; margin-bottom:8px; flex-wrap:wrap}
+  .paso{flex:1; min-width:130px; border-radius:10px; padding:9px 10px; background:var(--card); border-top:4px solid; cursor:pointer; transition:background .15s}
+  .paso:hover{background:var(--card2)}
+  .paso .lv{font-size:.65rem; font-weight:700; letter-spacing:1px; text-transform:uppercase}
+  .paso .nm{font-weight:700; font-size:.88rem; margin:2px 0}
+  .paso .q{font-size:.73rem; color:var(--dim)}
+  .p1{border-color:#90a4ae} .p1 .lv{color:#90a4ae}
+  .p2{border-color:var(--asoc)} .p2 .lv{color:var(--asoc)}
+  .p3{border-color:var(--dick)} .p3 .lv{color:var(--dick)}
+  .p4{border-color:var(--sig)} .p4 .lv{color:var(--sig)}
+  .p5{border-color:var(--plac)} .p5 .lv{color:var(--plac)}
+  .p6{border-color:var(--pal)} .p6 .lv{color:var(--pal)}
+  #detallePaso{display:none; background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:12px 15px; margin-bottom:14px; font-size:.9rem}
+  #detallePaso.show{display:block}
+  #detallePaso .t{font-weight:700; margin-bottom:6px}
+  #detallePaso ul{list-style:none}
+  #detallePaso li{margin-bottom:6px; padding-left:16px; position:relative}
+  #detallePaso li::before{content:"→"; position:absolute; left:0; color:var(--dim)}
+  #detallePaso .why{color:var(--dim); font-size:.82rem; margin-top:8px; font-style:italic}
+
+  h2.sec{font-size:1.05rem; margin:16px 0 10px; color:#ffcc80}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:10px}
+  .dolor{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  .dolor.open{grid-column:1/-1}
+  .dhead{display:flex; align-items:center; gap:10px; padding:12px 15px; cursor:pointer; user-select:none}
+  .dhead:hover{background:var(--card2)}
+  .dhead .emoji{font-size:1.35rem}
+  .dhead .tit{font-weight:700; flex:1; font-size:.95rem}
+  .dhead .pct{background:var(--card2); border:1px solid var(--line); border-radius:20px; padding:2px 10px; font-size:.75rem; color:var(--dim); white-space:nowrap}
+  .dbody{display:none; padding:0 15px 15px}
+  .dolor.open .dbody{display:block}
+  .need{display:inline-block; background:#2a1f3d; border:1px solid #6a4a7a; color:#ce93d8; border-radius:20px; padding:2px 12px; font-size:.75rem; margin-bottom:9px}
+  .senales{background:var(--card2); border-radius:8px; padding:9px 12px; margin-bottom:10px; font-size:.84rem}
+  .senales .lbl{font-size:.68rem; font-weight:700; letter-spacing:1px; color:var(--dim); text-transform:uppercase; margin-bottom:4px}
+  .senales em{color:var(--dim); display:block; margin-top:3px}
+  .fases{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:8px}
+  .fase{border-radius:8px; padding:10px 12px; background:var(--card2); border-left:4px solid}
+  .fase .lbl{font-size:.66rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:5px}
+  .fase ul{list-style:none}
+  .fase li{font-size:.86rem; margin-bottom:7px; padding-left:14px; position:relative}
+  .fase li::before{content:"→"; position:absolute; left:0; color:var(--dim)}
+  .fase.fa{border-color:var(--asoc)} .fase.fa .lbl{color:var(--asoc)}
+  .fase.fd{border-color:var(--dick)} .fase.fd .lbl{color:var(--dick)}
+  .fase.fs{border-color:var(--sig)} .fase.fs .lbl{color:var(--sig)}
+  .fase.fp{border-color:var(--plac)} .fase.fp .lbl{color:var(--plac)}
+  .palanca{margin-top:10px; background:#2a1f3d; border:1px solid #6a4a7a; border-radius:8px; padding:10px 12px; font-size:.88rem}
+  .palanca .lbl{font-size:.66rem; font-weight:700; letter-spacing:1px; color:var(--pal); text-transform:uppercase; margin-bottom:4px}
+
+  .frases{margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .frases h2{font-size:1rem; margin-bottom:10px}
+  .frase{border-left:3px solid #ffcc80; padding:4px 12px; margin-bottom:10px; font-size:.92rem; font-style:italic}
+  .frase span{display:block; color:var(--dim); font-size:.75rem; font-style:normal; margin-top:2px}
+
+  .micro{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .micro h2{font-size:1rem; margin-bottom:8px}
+  .micro ol{padding-left:20px}
+  .micro li{font-size:.9rem; margin-bottom:6px}
+  .micro b{color:#ffcc80}
+  footer{text-align:center; color:var(--dim); font-size:.75rem; margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 GUÍA DE INDAGACIÓN · Método Tony Robbins</h1>
+  <p>Adaptada a los 9 dolores reales de tus 126 llamadas · Soy Rico LLC · Julio 2026</p>
+</header>
+
+<div class="principio">
+  <b>EL PRINCIPIO:</b> las personas hacen más por <b>evitar el dolor</b> que por conseguir placer — y solo cambian cuando <b>quedarse igual duele más que cambiar</b>.<br>
+  Tu trabajo en el descubrimiento NO es informar: es hacer <b>sentir</b> el costo de no cambiar, y solo entonces mostrar la salida. La gente decide por emoción y justifica con lógica — tu cátedra técnica es la justificación, nunca el motor.
+</div>
+
+<h2 class="sec">LA SECUENCIA (clic en cada paso)</h2>
+<div class="secuencia" id="secuencia"></div>
+<div id="detallePaso"></div>
+
+<h2 class="sec">LOS 9 DOLORES DE TU MERCADO (clic para abrir su indagación completa)</h2>
+<div class="grid" id="grid"></div>
+
+<div class="frases">
+  <h2>🗣️ Frases palanca estilo Tony (adaptadas a tu llamada)</h2>
+  <div class="frase">"En la vida hay dos dolores: el dolor de la disciplina o el dolor del arrepentimiento. La disciplina pesa gramos… el arrepentimiento pesa toneladas."<span>Úsala tras el Dickens de futuro, antes del giro al placer.</span></div>
+  <div class="frase">"Si no cambias nada… nada cambia. ¿Cuándo sería un buen momento, si no es ahora?"<span>Para el "lo voy a pensar" / "yo te aviso" (tu final más frecuente: Charles, Mauricio).</span></div>
+  <div class="frase">"¿Esto es un 'debería resolverlo algún día'… o es un 'TENGO que resolverlo YA'? Porque los 'debería' no cambian vidas."<span>Convertir should en must — el corazón del método.</span></div>
+  <div class="frase">"No te voy a decir qué decidir. Solo te voy a pedir que decidas — porque llevas [X años] sin decidir, y eso también es una decisión."<span>Para prospectos crónicamente indecisos (pensión, sueños aplazados).</span></div>
+  <div class="frase">"Dime algo… ¿a quién más le afecta que esto siga igual?"<span>Expande el dolor a la familia — y convierte a la pareja en aliada, no en objeción (27 llamadas murieron en "consultar con la pareja").</span></div>
+  <div class="frase">"¿Qué te ha contado esa historia que te dices a ti mismo… y cuánto te ha costado creértela?"<span>Divorciarlo de su historia ("no soy bueno para la plata", "ya estoy viejo", "el mercado es una estafa").</span></div>
+</div>
+
+<div class="micro">
+  <h2>⚡ Micro-habilidades (lo que el análisis mostró que te falta)</h2>
+  <ol>
+    <li><b>Pregunta emocional + SILENCIO.</b> Robbins pregunta y calla. Tú preguntas y rellenas con cátedra. El primero que habla pierde profundidad.</li>
+    <li><b>Devuélvele sus palabras exactas.</b> "Dijiste 'matadero'… ¿qué es lo peor de ese matadero?" / "Dijiste 'angustia'… ¿angustia de qué, exactamente?" (Catalina te dijo "angustia" y respondiste con una pregunta sobre LLCs.)</li>
+    <li><b>Baja la voz y baja el ritmo</b> cuando entres al nivel emocional. El cambio de tono le indica al prospecto que ahora es en serio.</li>
+    <li><b>"Sé honesto conmigo…"</b> antes de la pregunta dura. Da permiso para la verdad.</li>
+    <li><b>Una pregunta a la vez.</b> Tus transcripciones muestran ráfagas de 2-3 preguntas seguidas; el prospecto contesta solo la más cómoda.</li>
+    <li><b>Cátedra al final.</b> Tu autoridad técnica (tu mayor fortaleza) entra DESPUÉS del "tengo que" — como confirmación lógica de una decisión emocional ya tomada.</li>
+  </ol>
+</div>
+
+<footer>337 momentos de dolor detectados en tus llamadas · profundizaste en 5 · meta: 3+ pasos de esta secuencia en cada dolor que suene</footer>
+
+<script>
+const PASOS = [
+ {c:"p1", lv:"Paso 1", nm:"PERMISO", q:"Abrir la puerta a preguntas de verdad",
+  det:["\"¿Te puedo hacer unas preguntas de las que casi nadie te hace? Porque quiero entender de verdad tu situación, no venderte humo.\"","\"Para ayudarte en serio necesito que seamos brutalmente honestos los dos. ¿Te parece?\""],
+  why:"Robbins pide permiso antes de profundizar: convierte el interrogatorio en un pacto. El prospecto se abre porque ÉL aceptó."},
+ {c:"p2", lv:"Paso 2", nm:"LOCALIZAR + ASOCIAR", q:"Del problema abstracto al momento vivido",
+  det:["\"De todo lo que me has contado… ¿qué es lo que MÁS te preocupa hoy?\" (una sola cosa)","\"Cuéntame la ÚLTIMA VEZ que sentiste eso. ¿Dónde estabas? ¿Qué pasó?\"","\"Y en ese momento… ¿qué te dijiste a ti mismo?\""],
+  why:"Robbins nunca trabaja el dolor en abstracto: lo trae al presente hasta que el prospecto lo SIENTE en la llamada. Un dolor recordado con el cuerpo vale más que diez descritos con la cabeza."},
+ {c:"p3", lv:"Paso 3", nm:"DICKENS: EL COSTO", q:"Pasado · presente · futuro",
+  det:["PASADO: \"¿Qué te ha costado YA esto — en plata, en tiempo, en tranquilidad, en relaciones?\"","PRESENTE: \"¿Y qué te está costando HOY, este mes, seguir exactamente igual?\"","FUTURO: \"Sé honesto conmigo… si no cambias NADA: ¿dónde estás en 5 años? ¿En 10? ¿Cómo se siente esa versión de ti?\" + SILENCIO"],
+  why:"El Proceso Dickens (de sus seminarios): hacer sentir el costo del problema en tres tiempos. El futuro es el más poderoso — es donde el dolor de quedarse igual supera al dolor de cambiar."},
+ {c:"p4", lv:"Paso 4", nm:"SIGNIFICADO", q:"Identidad: ¿quién eres tú en esta historia?",
+  det:["\"¿Qué dice de ti que esto lleve [X años] sin resolverse?\"","\"¿Esa es la persona que tú eres… o la que te acostumbraste a ser?\"","\"¿Qué significaría para ti cerrar este capítulo de una vez?\""],
+  why:"Para Robbins el cambio real es de identidad, no de comportamiento. Cuando el prospecto dice \"yo no soy así / yo no quiero ser ese\", la venta se hace sola."},
+ {c:"p5", lv:"Paso 5", nm:"GIRO AL PLACER", q:"Visión vívida del después",
+  det:["\"Imagínate 12 meses adelante, con esto resuelto: ¿qué es lo PRIMERO que cambia en tu vida?\"","\"¿Cómo te despiertas ese día? ¿Qué le dices a tu familia?\"","\"¿Y qué se vuelve posible que hoy no lo es?\""],
+  why:"Después de asociar el dolor, Robbins asocia el placer: el cerebro necesita un destino, no solo una huida. Deja que el prospecto lo describa ÉL — sus palabras, no las tuyas."},
+ {c:"p6", lv:"Paso 6", nm:"PALANCA + DECISIÓN", q:"De 'debería' a 'TENGO que'",
+  det:["\"Del 1 al 10… ¿qué tan comprometido estás con CAMBIAR esto — no con pensarlo, con cambiarlo?\"","Si dice <8: \"¿Qué tendría que pasar para que fuera un 10?\"","\"¿Esto es un 'debería' o un 'TENGO que'? ¿Cuándo sería buen momento, si no ahora?\"","AHORA SÍ: tu autoridad técnica — el plan, los números, el método — como justificación lógica del SÍ emocional."],
+  why:"Robbins: 'cambia tus should por must'. La escala fuerza la auto-declaración de compromiso. Y recién aquí entra tu cátedra — hoy la usas al principio y apaga la urgencia."},
+];
+
+const DOLORES = [
+ {e:"💳", t:"Deudas / créditos", pct:"68%", need:"Necesidad dominante: CERTEZA (seguridad perdida)",
+  s:['"Quedé en deuda como 200 millones"','"Me la prestó mi mamá"','"Tengo deudas con la tarjeta"'],
+  err:"Tu error típico: respondiste \"Bien interesante, ¿no?\" y seguiste. 110 momentos, 0 profundizaciones.",
+  a:["\"Cuéntame el momento en que esa deuda se te salió de control. ¿Qué pasó?\"","\"Cuando llega el extracto… ¿qué es lo primero que haces? ¿Lo abres o lo dejas ahí?\""],
+  d:["PASADO: \"¿Cuánto has pagado YA solo en intereses? Sumémoslo… eso era un carro / la inicial de un apartamento.\"","PRESENTE: \"¿Cuánto de tu sueldo ya no es tuyo cada mes?\"","FUTURO: \"Si sigues al ritmo de hoy… ¿en qué año sales? ¿Y cuántos millones le habrás regalado al banco?\" + silencio"],
+  g:["\"¿Qué dice de ti — que trabajas tan duro — estar trabajando para el banco?\"","\"¿Quién serías sin esa carga encima? Descríbemelo.\""],
+  p:["\"Imagínate el día que pagas la última cuota y sobra plata. ¿Qué haces con lo que se libera?\""],
+  l:"\"¿Salir de esto es un 'debería' o un 'TENGO que'? … Entonces déjame mostrarte el plan exacto con números.\" (recién aquí, tu cátedra)"},
+
+ {e:"😨", t:"Miedo a fracasar / estafas", pct:"45%", need:"Necesidades: CERTEZA rota + SIGNIFICADO herido (me vieron la cara)",
+  s:['"Ese es el miedo de uno a invertir"','"El mundo está podrido, la gente estudia para estafar"'],
+  err:"Aquí ya tienes tu mejor pregunta (\"¿Cuánto perdiste?\"). Falta bajar de la cifra a la herida.",
+  a:["\"Llévame al día en que te diste cuenta de que esa plata no volvía. ¿Cómo te enteraste?\"","\"¿Qué te dijiste a ti mismo ese día?\" (aquí sale la historia: 'soy de malas', 'no sirvo para esto')"],
+  d:["PASADO: \"¿Cuánto perdiste? ¿Y cuánto tiempo te tomó ahorrarlo?\"","PRESENTE: \"¿Cuánto llevas en la cuenta 'esperando el momento', perdiendo contra la inflación por miedo?\"","FUTURO: \"Si el miedo sigue decidiendo por ti 5 años más… ¿cuánto te habrá costado la 'seguridad' de no hacer nada?\""],
+  g:["\"¿Vas a dejar que la persona que te estafó decida también tu futuro?\"","\"¿Tú eres alguien que se cayó y se quedó en el piso… o alguien que aprendió a caminar distinto?\""],
+  p:["\"Imagínate mirar una inversión y saber TÚ, en 10 minutos, si es real o es humo. ¿Qué cambiaría eso?\""],
+  l:"\"El problema nunca fue invertir — fue invertir a ciegas. ¿Estás listo para hacerlo con método esta vez, sí o no?\""},
+
+ {e:"👴", t:"Pensión / futuro incierto", pct:"40%", need:"Necesidad dominante: CERTEZA (el futuro sin piso)",
+  s:['"Para retirarme necesitaría 50 millones al mes"','"Estoy con el fondo voluntario de Skandia"'],
+  err:"54 momentos, 0 profundizaciones. Sueles responder comparando productos financieros.",
+  a:["\"¿Has visto de cerca a alguien pensionarse con lo mínimo? ¿Cómo vive?\"","\"Cuando piensas en tu vejez… ¿qué imagen te llega? Sé honesto.\""],
+  d:["PASADO: \"¿Cuántos años llevas cotizando… y cuánto te va a devolver eso al mes? ¿Ya hiciste LA cuenta?\"","PRESENTE: \"Cada año que pasa sin resolverlo, ¿la meta se acerca o se aleja?\"","FUTURO: \"A los 65, sin esto resuelto: ¿dependes de tus hijos, del Estado… o de tus activos? Elige.\" + silencio"],
+  g:["\"¿Qué dice de ti llegar a viejo repitiendo la historia de tus papás, pudiendo escribir otra?\"","\"¿Qué significaría retirarte cuando TÚ decidas — no cuando el cuerpo o el jefe decidan?\""],
+  p:["\"Descríbeme un martes cualquiera de tu vida, retirado y tranquilo. ¿Dónde estás? ¿Con quién?\""],
+  l:"\"Esto no se resuelve a los 60, se resuelve HOY con interés compuesto a tu favor. ¿Es un 'debería' o un 'TENGO que'?\""},
+
+ {e:"👨‍👩‍👧", t:"Tiempo con la familia", pct:"29%", need:"Necesidades: AMOR/CONEXIÓN + CONTRIBUCIÓN (dejar legado)",
+  s:['"Quiero que mis hijos tengan libertad financiera"','"Apartamentos para mis hijos"'],
+  err:"La familia aparece como logística en tus llamadas, casi nunca como palanca emocional.",
+  a:["\"¿Qué fue lo último importante de tus hijos que te perdiste por estar trabajando?\"","\"¿Qué te dijo tu hijo/tu esposa esa vez? ¿Y qué sentiste?\""],
+  d:["PASADO: \"¿Cuántos cumpleaños, partidos, primeras veces te has perdido ya?\"","PRESENTE: \"¿Cuántas horas de esta semana son para ellos — de verdad para ellos, sin celular?\"","FUTURO: \"Tus hijos tienen [X] años. Quedan [Y] años de infancia. Si nada cambia… ¿quién los ve crecer?\" + silencio"],
+  g:["\"¿Qué ejemplo quieres que hereden: el papá que nunca estuvo… o el que compró de vuelta su tiempo?\"","\"En 20 años, ¿qué historia quieres que ELLOS cuenten de ti?\""],
+  p:["\"Imagínate decirles un jueves: 'hoy no trabajo, es día de nosotros' — sin culpa y sin mirar el saldo. ¿Qué vale eso?\""],
+  l:"\"Esto no es plata, es tiempo con ellos. Y el tiempo no se refinancia. ¿Es un 'debería' o un 'TENGO que'?\""},
+
+ {e:"😰", t:"Estrés / no dormir / agotamiento", pct:"17%", need:"Necesidad dominante: CERTEZA (paz mental perdida)",
+  s:['"Lo que siempre me ha angustiado es…"','"Uno llega muy agotado"'],
+  err:"Catalina te dijo \"angustia\" y respondiste con una pregunta técnica sobre LLCs. Palabra de angustia = frenar en seco.",
+  a:["\"Dijiste 'angustia'… ¿angustia de qué, exactamente?\" (sus palabras, devueltas)","\"¿A qué hora te despiertas pensando en plata? ¿Qué es lo que te da vueltas?\""],
+  d:["PASADO: \"¿Desde cuándo vives así? ¿Qué te ha costado ya — en salud, en pareja, en humor?\"","PRESENTE: \"¿Qué decisiones importantes estás aplazando por estar saturado?\"","FUTURO: \"5 años más así… ¿cómo terminas tú? ¿Y tu relación?\" + silencio"],
+  g:["\"¿Hace cuánto no sientes que la plata está bajo TU control y no al revés?\"","\"¿Esa persona ansiosa y agotada… eres tú? ¿O es lo que la falta de sistema hizo contigo?\""],
+  p:["\"Imagínate tus números ordenados, un plan claro, y tú durmiendo de corrido. ¿Qué valdría eso?\""],
+  l:"\"La tranquilidad no llega sola — se construye con sistema. ¿Empezamos a construirlo hoy, sí o no?\""},
+
+ {e:"📉", t:"La plata no alcanza", pct:"12%", need:"Necesidad dominante: CERTEZA + VARIEDAD frustrada (vida en pausa)",
+  s:['"Hoy no los tengo, quizás a fin de mes no"','"Se me fue en ese pago"'],
+  err:"Este dolor se esconde detrás de tu objeción #1: el cupo de tarjeta (52 llamadas).",
+  a:["\"¿Cuándo fue la última vez que quisiste hacer algo — un viaje, un gusto — y la plata dijo que no?\"","\"¿Qué sentiste al decir 'no puedo'… otra vez?\""],
+  d:["PASADO: \"¿Hace cuántos años trabajas duro sin que sobre nada? ¿Cuánto llevas en esa rueda?\"","PRESENTE: \"¿Cuánto te queda libre HOY al mes, después de todo?\"","FUTURO: \"Tu ingreso igual y todo subiendo… ¿cómo se ve tu vida en 3 años? ¿Y a qué edad puedes parar?\""],
+  g:["\"¿Hasta cuándo estás dispuesto a vivir administrando escasez?\"","\"¿Tú naciste para sobrevivir la quincena… o para algo más grande?\""],
+  p:["\"Imagínate que la plata SOBRE a fin de mes. ¿Qué es lo primero que haces?\""],
+  l:"\"Justo porque no alcanza es que el sistema de hoy no funciona. ¿Seguimos igual o aprendes a generar? Tú decides hoy.\""},
+
+ {e:"⛓️", t:"Empleo / jefe / esclavitud", pct:"9%", need:"Necesidades: SIGNIFICADO pisoteado + CRECIMIENTO frenado",
+  s:['"Eso es un matadero, eso es esclavito"','"Que no me echen"'],
+  err:"12 momentos, 0 profundizaciones. \"Matadero\" y \"esclavo\" son palabras para devolver de inmediato.",
+  a:["\"Dijiste 'matadero'… ¿qué es lo peor de ese matadero?\" (sus palabras)","\"¿Cómo se siente el domingo en la noche, pensando en el lunes?\""],
+  d:["PASADO: \"¿Cuántos años le has dado ya a eso? ¿Y qué te ha devuelto?\"","PRESENTE: \"¿Cuánto de tu semana se la queda ese trabajo? ¿Y cuánto te queda a ti?\"","FUTURO: \"Si mañana te echan… ¿cuántos meses aguantas? ¿Y en 10 años, te ves ahí mismo?\" + silencio"],
+  g:["\"¿Qué dice de ti seguir alimentando una jaula que odias?\"","\"Si no necesitaras ese sueldo… ¿qué harías el lunes?\""],
+  p:["\"Imagínate entrar a esa oficina sabiendo que estás porque QUIERES, no porque toca. ¿Cómo cambia todo?\""],
+  l:"\"La única salida real de la jaula son activos que paguen tu vida. ¿Empezamos a construirlos o seguimos alimentando la jaula?\""},
+
+ {e:"💭", t:"Sueños aplazados", pct:"9%", need:"Necesidades: CRECIMIENTO + CONTRIBUCIÓN (la vida que no llega)",
+  s:['"La libertad financiera es el sueño de todos, pero no he hecho el ejercicio"','"Quiero montar el laboratorio en 2 años"'],
+  err:"El sueño aparece y lo vuelves cifra demasiado rápido. Primero hazlo doler: el costo de aplazarlo.",
+  a:["\"Ese sueño… ¿hace cuánto lo tienes? Cuéntame la primera vez que lo imaginaste.\"","\"¿Y qué has hecho — concretamente — por él este año?\""],
+  d:["PASADO: \"¿Cuántas veces ya lo has aplazado? ¿Qué te dice ese patrón?\"","PRESENTE: \"¿Qué se siente volver a decir 'el próximo año sí'?\"","FUTURO: \"Si en 10 años sigue siendo solo un sueño… ¿cómo te miras al espejo?\" + silencio"],
+  g:["\"¿A quién le prometiste esto — a tu familia o a ti? ¿Y qué pasa con esa promesa cada año que pasa?\"","\"¿Qué versión de ti se necesita para que deje de ser sueño y sea plan?\""],
+  p:["\"Descríbeme el día que lo logras. ¿Quién está ahí? ¿Qué les dices?\""],
+  l:"\"Los sueños sin plan financiero se llaman deseos. ¿Le ponemos fecha y números HOY, sí o no?\""},
+
+ {e:"🕳️", t:"Inversiones perdidas (pirámides)", pct:"18%", need:"Necesidades: CERTEZA rota + SIGNIFICADO (la vergüenza de haber caído)",
+  s:['"Era Guarbet… ah claro, la pirámide"','"Perdí 10 mil en México, 15 mil en el ganado"'],
+  err:"Aquí cuantificas bien (Catalina: 30 mil USD sumados). Falta el paso de la cifra a la herida, y de la herida a la decisión.",
+  a:["\"Llévame al momento en que entendiste que era pirámide. ¿Qué sentiste?\"","\"¿Metiste a alguien más? ¿Familia, amigos? ¿Cómo fue esa conversación?\" (aquí está la herida real)"],
+  d:["PASADO: \"Sumemos TODO lo perdido en estas cosas… ¿Y cuánto valdría hoy en un portafolio serio?\"","PRESENTE: \"¿Qué oportunidades reales has dejado pasar por estar quemado con las falsas?\"","FUTURO: \"Si sigues invirtiendo por recomendación de amigos… ¿cuál es la próxima pérdida?\""],
+  g:["\"¿Qué fue peor: perder la plata, o que gente que confiaba en ti perdiera por tu recomendación?\"","\"¿Qué significaría no volver a caer NUNCA — porque sabes TÚ evaluar?\""],
+  p:["\"Imagínate ser tú el que le dice a sus amigos 'eso es pirámide, no te metas' — con argumentos. ¿Quién serías en tu círculo?\""],
+  l:"\"Ya pagaste 30 mil dólares de matrícula en la universidad de las malas inversiones. ¿Va siendo hora de graduarte, sí o no?\""},
+];
+
+const sec = document.getElementById('secuencia');
+const det = document.getElementById('detallePaso');
+PASOS.forEach((p,i)=>{
+  const el = document.createElement('div');
+  el.className = 'paso ' + p.c;
+  el.innerHTML = `<div class="lv">${p.lv}</div><div class="nm">${p.nm}</div><div class="q">${p.q}</div>`;
+  el.onclick = ()=>{
+    if(det.dataset.i == i && det.classList.contains('show')){ det.classList.remove('show'); return; }
+    det.dataset.i = i;
+    det.innerHTML = `<div class="t">${p.nm}</div><ul>${p.det.map(x=>`<li>${x}</li>`).join('')}</ul><div class="why">💡 ${p.why}</div>`;
+    det.classList.add('show');
+  };
+  sec.appendChild(el);
+});
+
+const grid = document.getElementById('grid');
+DOLORES.forEach((d,i)=>{
+  const el = document.createElement('div');
+  el.className = 'dolor';
+  el.innerHTML = `
+    <div class="dhead" onclick="toggle(${i})">
+      <span class="emoji">${d.e}</span><span class="tit">${d.t}</span><span class="pct">${d.pct} de llamadas</span>
+    </div>
+    <div class="dbody">
+      <div class="need">🧭 ${d.need}</div>
+      <div class="senales">
+        <div class="lbl">🔊 Señales reales de tus llamadas</div>
+        ${d.s.map(x=>`<em>· ${x}</em>`).join('')}
+        <em style="color:#ef9a9a; margin-top:8px">⚠️ ${d.err}</em>
+      </div>
+      <div class="fases">
+        <div class="fase fa"><div class="lbl">1 · Asociar (momento vivido)</div><ul>${d.a.map(q=>`<li>${q}</li>`).join('')}</ul></div>
+        <div class="fase fd"><div class="lbl">2 · Dickens (costo en 3 tiempos)</div><ul>${d.d.map(q=>`<li>${q}</li>`).join('')}</ul></div>
+        <div class="fase fs"><div class="lbl">3 · Significado / identidad</div><ul>${d.g.map(q=>`<li>${q}</li>`).join('')}</ul></div>
+        <div class="fase fp"><div class="lbl">4 · Giro al placer (visión)</div><ul>${d.p.map(q=>`<li>${q}</li>`).join('')}</ul></div>
+      </div>
+      <div class="palanca"><div class="lbl">5 · Palanca: de "debería" a "TENGO que"</div>${d.l}</div>
+    </div>`;
+  grid.appendChild(el);
+});
+function toggle(i){
+  const cards = document.querySelectorAll('.dolor');
+  const was = cards[i].classList.contains('open');
+  cards.forEach(c=>c.classList.remove('open'));
+  if(!was){ cards[i].classList.add('open'); cards[i].scrollIntoView({behavior:'smooth', block:'nearest'}); }
+}
+</script>
+</body>
+</html>
